@@ -1,0 +1,12 @@
+
+{
+  "name": "NetAssist",
+  "short_name": "NetAssist",
+  "description": "Test, track and troubleshoot your network connection.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#06101f",
+  "theme_color": "#06101f"
+}

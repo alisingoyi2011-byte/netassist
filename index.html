@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#081426">
+<link rel="manifest" href="./manifest.json">
+
+<meta name="theme-color" content="#06101f">
+  <title>NetAssist | Network Intelligence</title>
+  <link rel="stylesheet" href="./style.css">
+  <script src="./script.js" defer></script>
+</head>
+
+<body>
+  <header class="app-header">
+    <div>
+      <h1>NetAssist</h1>
+      <p>Your intelligent internet assistant</p>
+    </div>
+    <span class="system-label">● SYSTEM ONLINE</span>
+  </header>
+
+  
+<!-- DASHBOARD 2.0 -->
+<main id="dashboardScreen" class="screen">
+
+  <section class="status-card dashboard-hero">
+
+    <div class="hero-top">
+      <span class="eyebrow">NETWORK INTELLIGENCE</span>
+      <span class="system-label">● NETASSIST ACTIVE</span>
+    </div>
+
+    <div class="status-orb dashboard-orb">
+      <span>◎</span>
+    </div>
+
+    <p class="eyebrow">NETWORK STATUS</p>
+
+    <h2 id="dashboardStatus">Checking network...</h2>
+
+    <p id="dashboardDetails">
+      Your network information will appear here.
+    </p>
+
+    <div class="last-test">
+      <span>LAST SPEED TEST</span>
+      <strong id="dashboardLastTest">No test yet</strong>
+    </div>
+
+  </section>
+
+  <h2 class="section-title">Network Performance</h2>
+
+  <section class="dashboard-metrics">
+
+    <div class="dashboard-metric download-card">
+      <div class="metric-icon">↓</div>
+      <span>DOWNLOAD</span>
+      <strong id="dashboardDownload">--</strong>
+      <small>Mbps</small>
+      <div class="metric-glow"></div>
+    </div>
+
+    <div class="dashboard-metric upload-card">
+      <div class="metric-icon">↑</div>
+      <span>UPLOAD</span>
+      <strong id="dashboardUpload">--</strong>
+      <small>Mbps</small>
+      <div class="metric-glow"></div>
+    </div>
+
+    <div class="dashboard-metric ping-card">
+      <div class="metric-icon">◉</div>
+      <span>LATENCY</span>
+      <strong id="dashboardPing">--</strong>
+      <small>Milliseconds</small>
+      <div class="metric-glow"></div>
+    </div>
+
+    <div class="dashboard-metric health-card">
+      <div class="metric-icon">✦</div>
+      <span>HEALTH SCORE</span>
+      <strong id="dashboardHealth">--</strong>
+      <small>Out of 100</small>
+      <div class="metric-glow"></div>
+    </div>
+
+  </section>
+
+  <h2 class="section-title">Network Intelligence Tools</h2>
+
+  <section class="tools">
+
+    <button class="tool-card" onclick="showScreen('connectionScreen')">
+      <span class="tool-icon">🌐</span>
+      <strong>Connection Test</strong>
+      <small>Check internet access</small>
+    </button>
+
+    <button class="tool-card" onclick="showScreen('speedScreen')">
+      <span class="tool-icon">⚡</span>
+      <strong>Speed Test</strong>
+      <small>Measure network speed</small>
+    </button>
+
+    <button class="tool-card" onclick="showScreen('dataScreen')">
+      <span class="tool-icon">📊</span>
+      <strong>Data Tracker</strong>
+      <small>Record your data usage</small>
+    </button>
+
+    <button class="tool-card" onclick="showScreen('troubleshooterScreen')">
+      <span class="tool-icon">🔧</span>
+      <strong>Troubleshooter</strong>
+      <small>Analyse network problems</small>
+    </button>
+
+    <button class="tool-card" onclick="showScreen('historyScreen')">
+      <span class="tool-icon">📈</span>
+      <strong>Speed History</strong>
+      <small>Review previous tests</small>
+    </button>
+
+  </section>
+
+  <footer class="dashboard-footer">
+    <span>NETASSIST</span>
+    <small>NETWORK INTELLIGENCE SYSTEM · VERSION 3.0</small>
+  </footer>
+
+</main>
+
+
+  <!-- CONNECTION SCREEN -->
+  <section id="connectionScreen" class="screen" hidden>
+    <div class="page-header">
+      <button class="back-btn" onclick="showScreen('dashboardScreen')">←</button>
+      <div>
+        <h2>Network Connection</h2>
+        <p>NETASSIST DIAGNOSTICS</p>
+      </div>
+    </div>
+
+    <div class="visual-area">
+      <div class="connection-sphere">◎</div>
+      <p id="connectionScreenStatus">Waiting for test</p>
+    </div>
+
+    <div class="metric-grid">
+      <div class="metric-card">
+        <small>CONNECTION</small>
+        <strong id="connectionResult">Not tested</strong>
+      </div>
+      <div class="metric-card">
+        <small>RESPONSE TIME</small>
+        <strong id="connectionLatency">-- ms</strong>
+      </div>
+      <div class="metric-card">
+        <small>NETWORK HEALTH</small>
+        <strong id="connectionHealth">--</strong>
+      </div>
+    </div>
+
+    <div class="info-panel">
+      <h3>Network Diagnosis</h3>
+      <p id="connectionMessage">Run a test to check whether the internet is reachable.</p>
+    </div>
+
+    <button class="primary-btn" onclick="checkConnection()">RUN CONNECTION TEST</button>
+    <button class="secondary-btn" onclick="showScreen('dashboardScreen')">Back to Dashboard</button>
+  </section>
+
+  <!-- SPEED SCREEN -->
+  <section id="speedScreen" class="screen" hidden>
+    <div class="page-header">
+      <button class="back-btn" onclick="showScreen('dashboardScreen')">←</button>
+      <div>
+        <h2>Speed Test</h2>
+        <p>NETWORK PERFORMANCE</p>
+      </div>
+    </div>
+
+    <div class="speed-orb">
+      <strong id="speedValue">--</strong>
+      <span>DOWNLOAD Mbps</span>
+    </div>
+
+    <div class="metric-grid">
+      <div class="metric-card">
+        <small>DOWNLOAD</small>
+        <strong id="downloadValue">-- Mbps</strong>
+      </div>
+      <div class="metric-card">
+        <small>UPLOAD</small>
+        <strong id="uploadValue">-- Mbps</strong>
+      </div>
+      <div class="metric-card">
+        <small>LATENCY</small>
+        <strong id="latencyValue">-- ms</strong>
+      </div>
+      <div class="metric-card">
+        <small>HEALTH SCORE</small>
+        <strong id="healthValue">--/100</strong>
+      </div>
+    </div>
+
+    <div class="info-panel">
+      <h3>Test Information</h3>
+      <p id="speedStatus">Ready. The test uses a small amount of mobile data.</p>
+    </div>
+
+    <button class="primary-btn" onclick="showSpeedInfo()">START SPEED TEST</button>
+    <button class="secondary-btn" onclick="showScreen('historyScreen')">VIEW SPEED HISTORY</button>
+    <button class="secondary-btn" onclick="showScreen('dashboardScreen')">Back to Dashboard</button>
+  </section>
+
+  <!-- DATA TRACKER SCREEN -->
+  <section id="dataScreen" class="screen" hidden>
+    <div class="page-header">
+      <button class="back-btn" onclick="showScreen('dashboardScreen')">←</button>
+      <div>
+        <h2>Data Intelligence</h2>
+        <p>DATA TRACKER</p>
+      </div>
+    </div>
+
+    <div class="data-summary">
+      <p class="eyebrow">BUNDLE USED</p>
+      <strong id="dataPercent">0%</strong>
+      <div class="progress-track">
+        <div id="dataProgress" class="progress-fill"></div>
+      </div>
+      <p id="dataRemaining">Set your bundle size to begin.</p>
+    </div>
+
+    <div class="metric-grid">
+      <div class="metric-card">
+        <small>DATA USED</small>
+        <strong id="dataUsed">0 MB</strong>
+      </div>
+      <div class="metric-card">
+        <small>BUNDLE SIZE</small>
+        <strong id="bundleDisplay">Not set</strong>
+      </div>
+      <div class="metric-card">
+        <small>TODAY</small>
+        <strong id="todayUsage">0 MB</strong>
+      </div>
+      <div class="metric-card">
+        <small>LAST 7 DAYS</small>
+        <strong id="weeklyUsage">0 MB</strong>
+      </div>
+      <div class="metric-card">
+        <small>THIS MONTH</small>
+        <strong id="monthlyUsage">0 MB</strong>
+      </div>
+    </div>
+
+    <div class="info-panel">
+      <h3>Set Your Bundle</h3>
+      <p>Enter your bundle size in megabytes (MB).</p>
+      <input id="bundleInput" type="number" min="1" placeholder="Example: 1500">
+      <button class="primary-btn" onclick="setDataBundle()">SAVE BUNDLE</button>
+    </div>
+
+    <div class="info-panel">
+      <h3>Record Data Usage</h3>
+      <p>Enter the amount of data you have used in MB.</p>
+      <input id="usageInput" type="number" min="0.01" step="0.01" placeholder="Example: 100">
+      <button class="primary-btn" onclick="addDataUsage()">ADD USAGE</button>
+    </div>
+
+    <div class="info-panel">
+      <h3>Weekly Usage Graph</h3>
+      <div id="dataGraph" class="data-graph">No records yet.</div>
+    </div>
+
+    <button class="secondary-btn" onclick="showScreen('dashboardScreen')">Back to Dashboard</button>
+  </section>
+
+  <!-- TROUBLESHOOTER SCREEN -->
+  <section id="troubleshooterScreen" class="screen" hidden>
+    <div class="page-header">
+      <button class="back-btn" onclick="showScreen('dashboardScreen')">←</button>
+      <div>
+        <h2>Network Doctor</h2>
+        <p>INTELLIGENT DIAGNOSIS</p>
+      </div>
+    </div>
+
+    <div class="visual-area">
+      <div class="connection-sphere">✦</div>
+      <p id="troubleStatus">Ready to analyse</p>
+    </div>
+
+    <div class="data-summary">
+      <p class="eyebrow">NETWORK HEALTH SCORE</p>
+      <strong id="troubleScore">--/100</strong>
+      <div class="progress-track">
+        <div id="troubleProgress" class="progress-fill"></div>
+      </div>
+      <p id="troubleDescription">Run a speed test first for a more useful diagnosis.</p>
+    </div>
+
+    <div class="info-panel">
+      <h3>Detected Issues</h3>
+      <div id="troubleIssues">No diagnosis performed yet.</div>
+    </div>
+
+    <div class="info-panel">
+      <h3>Recommended Solutions</h3>
+      <div id="troubleSolutions">Solutions will appear after analysis.</div>
+    </div>
+
+    <button class="primary-btn" onclick="runTroubleshooter()">ANALYSE MY NETWORK</button>
+    <button class="secondary-btn" onclick="showScreen('dashboardScreen')">Back to Dashboard</button>
+  </section>
+
+  <!-- HISTORY SCREEN -->
+  <section id="historyScreen" class="screen" hidden>
+    <div class="page-header">
+      <button class="back-btn" onclick="showScreen('dashboardScreen')">←</button>
+      <div>
+        <h2>Speed History</h2>
+        <p>PREVIOUS TEST RESULTS</p>
+      </div>
+    </div>
+
+    <div class="metric-grid">
+      <div class="metric-card">
+        <small>SAVED TESTS</small>
+        <strong id="historyCount">0</strong>
+      </div>
+      <div class="metric-card">
+        <small>AVERAGE DOWNLOAD</small>
+        <strong id="averageDownload">0 Mbps</strong>
+      </div>
+    </div>
+
+    <div id="speedHistoryList" class="history-list">No speed tests saved yet.</div>
+    <button class="secondary-btn" onclick="showScreen('dashboardScreen')">Back to Dashboard</button>
+  </section>
+
+  <!-- SPEED TEST CONFIRMATION -->
+  <div id="speedConfirm" class="modal" hidden>
+    <div class="modal-card">
+      <h2>NetAssist Speed Test</h2>
+      <p>The test may use around 1–2 MB of mobile data. Actual usage can vary. Continue?</p>
+      <button class="primary-btn" onclick="confirmSpeedTest()">CONTINUE</button>
+      <button class="secondary-btn" onclick="cancelSpeedTest()">CANCEL</button>
+    </div>
+  </div>
+</body>
+</html>
+
+
+
